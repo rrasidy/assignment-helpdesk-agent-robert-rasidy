@@ -1,0 +1,113 @@
+{
+  "waktu": "2026-12-26T11:22:36",
+  "hasil": [
+    {
+      "skenario": "1. FAQ: kebijakan cuti",
+      "query": "Berapa jatah cuti saya?",
+      "intent_diharapkan": "faq",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "faq",
+        "data": "Karyawan tetap mendapat jatah 12 hari cuti tahunan yang dapat diambil setelah masa kerja minimal 3 bulan."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "2. FAQ: reset password VPN",
+      "query": "Bagaimana cara reset password VPN?",
+      "intent_diharapkan": "faq",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "faq",
+        "data": "Reset password VPN dapat dilakukan mandiri melalui portal self-service IT atau dengan menghubungi tim IT Support jika akun terkunci."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "3. Tiket ada di data",
+      "query": "Apa status tiket TICKET-0005 saya?",
+      "intent_diharapkan": "ticket_status",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "ticket_status",
+        "data": "Tiket TICKET-0005 (Reset password VPN gagal terus) berstatus: Diproses. Pembaruan terakhir: 2026-08-27."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "4. Tiket tidak ada di data",
+      "query": "Apa status tiket TICKET-0042 saya?",
+      "intent_diharapkan": "ticket_status",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "ticket_status",
+        "data": "Tiket TICKET-0042 tidak ditemukan. Mohon periksa kembali nomor tiket Anda atau hubungi tim IT Support."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "5. Di luar cakupan",
+      "query": "Rekomendasikan restoran enak di dekat kantor dong",
+      "intent_diharapkan": "unknown",
+      "http_status": 200,
+      "response": {
+        "status": "error",
+        "intent": "unknown",
+        "data": "Maaf, saya tidak memahami permintaan Anda. Saya dapat membantu pertanyaan seputar kebijakan HR/IT perusahaan atau pengecekan status tiket (contoh: TICKET-0005)."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "6. FAQ yang menyebut kata 'tiket'",
+      "query": "Kalau mau minta laptop baru, apakah harus buat tiket?",
+      "intent_diharapkan": "faq",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "faq",
+        "data": "Ya, permintaan laptop baru diajukan melalui tiket IT dengan menyertakan justifikasi kebutuhan serta memerlukan persetujuan manajer dan tim IT Asset."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "7. FAQ yang tidak ada di knowledge base",
+      "query": "Apakah kantor menyediakan tempat parkir untuk karyawan?",
+      "intent_diharapkan": "faq",
+      "http_status": 200,
+      "response": {
+        "status": "success",
+        "intent": "faq",
+        "data": "Informasi tersebut tidak ditemukan di knowledge base, silakan menghubungi tim People & IT Operations untuk bantuan lebih lanjut."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "8. Cek tiket tanpa nomor",
+      "query": "Tiket saya sudah sampai mana ya?",
+      "intent_diharapkan": "ticket_status",
+      "http_status": 200,
+      "response": {
+        "status": "error",
+        "intent": "ticket_status",
+        "data": "Untuk mengecek status tiket, mohon sertakan nomor tiketnya, contoh: TICKET-0005."
+      },
+      "sesuai": true
+    },
+    {
+      "skenario": "9. Query kosong",
+      "query": "   ",
+      "intent_diharapkan": "unknown",
+      "http_status": 422,
+      "response": {
+        "status": "error",
+        "intent": "unknown",
+        "data": "Request tidak valid. Kirim JSON dengan field 'query' berisi teks 1-1000 karakter."
+      },
+      "sesuai": true
+    }
+  ]
+}
